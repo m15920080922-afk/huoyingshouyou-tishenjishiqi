@@ -108,8 +108,7 @@ build.cmd
 
 ---
 
-## 安全与致谢
+## 安全
 
 - 详见 [SECURITY.md](SECURITY.md)——100% 本地离线、零注入、不碰内存、不模拟键鼠。
-- **灵感致谢**：本项目在思路上受到开源社区纯本地屏幕像素计时工具（如 `huoying-timer`）及 `Sorihiko/DangoMusic` 公开的 Liquid Glass 光学渲染方案启发；本仓库全部 C# 源码、D3D11/DirectComposition 灵动岛框架、多豆种/时钟增量状态机与测试均为独立从零实现。
 - 开源协议：[MIT License](LICENSE)。
