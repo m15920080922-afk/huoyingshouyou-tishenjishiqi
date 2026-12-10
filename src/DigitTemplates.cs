@@ -1,0 +1,38 @@
+using System;
+
+namespace HuoyingTimer {
+    internal static class DigitTemplates {
+        public const int W = 16;
+        public const int H = 22;
+        public static readonly float[][] Data = Build();
+
+        private static float[][] Build() {
+            string[] b64 = new string[] {
+                "AAAAAAAABzeJ29GfgyMAAAAAAAAABDWb8v/5x6p+FAAAAAAAAB546////9uqoisAAAAAAA5j3P/////QqpocAAAAAARJ0/7/////2aujMAAAAAAqvf3///3u+dirqXQOAAAQkvn///3ar45rZ5emXgACXO7///7hpmYVQUpNpJ4AHs3////tsFcIAChKGoeqAWn6///3vGAJAAASRRJjqhXD///+2HcMAAAADUEbdthB7///86suAAAAAA07G4Lshf3//+N0CAAAAAAQNAyA1qf///7MPwAAAAAAHisEfKLM///8tCEAAAAAATEdE41d4f///K4YAAAAAAY7DjGIHLz///yvGAAAAAAWNwhpYQRt9//+xSgAAAAEOCMpjyYAH83//+93CgACI0MifW8HAANc8P/+5XkpLlRPfI8gAAAgGGXe/f/54cKwpJk4AQAAVUYWOZHP3t7OroQ1AwAAAA==", // 0
+                "VUw5CwAAImmUn6WqqZNGBXdlYD0EFFqVjIaGkKKqih6gmZ+ZV01dYm2IoJ2aw76HYWN0l5V5apXP+P32y6/Din56RZadiZ2/+P////e7p4BrcoCujYm87P/////91HVZQV1hV1yW7//////40I9RMyYJHFqEtunz///yvnpGGgVKJjZVRn2wyv7zqmYyCgAAVEEsJzWKq9r7qlssAwAAAFVVVVR7sLLw0WM2BgAAAABOVVVXla3H8IFMEAAAAAAAGUpVZbWt4cRYLQIAAAAAAAEtVYa7uu+HRwwAAAAAAAAAKFymrtPbZDUAAAAAAAAABDlrsbDpvVgoAgoAAAAAAA9NjLPD9JdUGwMNAAAAAAAQT5Gs0/iGTg8AAAAAAAAAEGGqq+T4lkwKAAAAAAAAAApNobLx+LFkHAEAAAAAAAAAGJKy8v7rtG8kBQAAAAAAAARcmcft9Ou8hzcGAAAAAA==", // 1
+                "AAAAA0qy8v768sB+XFVMFgAACEfL/e/UvsLX3sCFWTcAB2jS79O+y+LexrvF36ddFG3s98bC7v7///7x1b3Nk2Pm/M7J9////vXy/P7vvqKP8OS88f/+6rJ8daz6/+qXmre23/7+0nhYVVBg3v/8s6Kqvfr/5XJVSyUUKNL//8WFqsT9/aBWRRMBACjY//mbLYzN/vF2UBkAABV95vqvKgEfbcCpXUIGABBxuOuxQgcAAAIdRkgiAQdfsc6QRgoAAAAAAQcIAgZUp7t1Pg8AAAAAAAAAAAVQn4hjNwgAAAAAAAAAAAVMnXdTLQUAAAAAAAAAAAxRnntQMwYKBgEAAAAAABFmpIhXMBRQiYNPDQAAABt4qaVmTT+Dx/D1328GABB4qcnkv7i/4Pr///6kCAA2o7Dr//7y4t/k9fbrUAABVKm/+OOucT4pLElKPwoAACmbqKZrMA8BAAAAAAAAAA==", // 2
+                "AA9hvez14dapTw8AAAAAACCf9f////////C0SggAAACv/P///////////+6IEwAA9P//////////////+Y0IAJT8//////7innGV7P/wVwAiwv7///iqMQYACaj//6MFATTS/veUEwAAAC7Z//dvAQABL3peDwAAAS2+/vKIDgAAAAAAAAAAB1PS/vFxCQAAAAAAAAAAF3/t//+fCgAAAAAAAAADPb36///+01sLAAAAAAAAG9D//dyVbLDsmRgAAAAAAApnnYIpBAAe1PucEwAAAAAAAAMCAAAAHdb/94gAAAAAAAAAAAAAAWb3///zAAAAAAAAAAAAATLX////7AAAAAAAAAAABz/H/v//+5sAAAABAAAFLpXq/v//+6gdAAAEXVZmmOL9////9p0YAAAABKX5/f/////+43MOAAAAAAJy9P////7pojgDAAAAAAAADXng5tSXQAgAAAAAAA==", // 3
+                "AAAAAAAUluO8h2InAAAAAAAAAAACavj///76pgcAAAAAAAAAHM///////8MOAAAAAAAAAFr6//////+tCAAAAAAAAASZ///////wUAAAAAAAAAAz4v//////sQwAAAAAAAADlP7///7w+3YAAAAAAAAACLb////YauNGAAAAAAAAABLJ///kTlTXJQAAAAAAAAA67P/vZQeTuQoAAAAAAAAOqf7zcQcVy5QDAAAAAAACXPT4iQoAQO90AAImIwQAMNT6lBEDFYr9vYOP19qabrv+8mhYjsj1/8twmub+/Nrm+/nbr3xy6vpiAAU7cGowNFVSKwoBKuXwOQAAAAAAAA8JAAAAAFr57jIAAAAAAAAbDQAAAAKO//NNAwAAAAAAAAAAAAAOwP//ziYAAAAAAAAAAAAANer//84aAAAAAAAAAAAAAF38//l9AwACDBQVAAAAAAA+4eecGgABGzg+Pg==", // 4
+                "ACDD77OggzICAAAAAAAAAAFo+v////3ZPgEAAAAAAAAGqP///////89kRTMsKio4Dr///////////PTt6unp3iPb///////////////965U/7v///+fU5efn4MmpbDIOYfn//+1TFyUnJyEOBAAAAGn7//6eCQAAAAAAAAAAAAA56f/mNgAAAAAAAAAAAAAAJ979iwcGHzRSW1MpBgAAAFj17EVPptvv+v364ZUeAACq/vrW8///+92xrOH8sR4A6f/////+4XwkBwVj+vySBfv////0ojIDAAADf/z/tgqEmbGlVQwAAAAAN9z//4gCAAAHBQAAAAAAJb/+//1lAAAAAAAAAAABKrr9///zRwAAAAAAAAAFVtD+////sxEAAAAAAAAAUOv/////1jcAAAAAAAAABZv////7xDoBAAAAAAABFW3o/vrZfhwBAAAAAAAAHqr11oxiKQMAAAAAAA==", // 5
+                "AQUlUlVVW4bD4u3z3KVyIjU/UFVVXpnP1MvU6/v96I5VVVVVVYu5y9bexbXK9OXBU1VVS2rN9f7///vqs4FpWTRVTkrF/P/////+02AfUlUtVDmU+f/////7uTAPNlVVOEtO4f/////7oB4kRlRVVFA9nvz////8rhwdLyEwKCxIUOP////+21stHQgBAQABN5f8////87mss6V6NwUAAD3V//////jImXlrkKFaCQBu8v////elTz9MOh9wqEoBt/3///uWGBcSFDoxIJaSFdL////LMT5RTCgSQxNtzlmp///6eTpVVVVNE0Iea/q7gv7/5k9MVFVVSxNGMYf+vFX2/9lTQB8pPjUVT0Ss+pgcyv/lcR4AARMTL1Vz2d1pAmHz85wsDQsMGFGAseqVUgASlPbel0spMHSwtMOHVkQAABiK5/Tn4ebowo5ECSYfAAAAD1a37fjao2AbAQACAg==", // 6
+                "AzeS4vhKAAAAAQIMEhMeCVne/f/6aTlPb5mivMzN15LB/////+PCrZSQ1v/////f2v////BfFgcDB5b/////++T////SFgAAAD/o/////NH+////ugoAABS1////858m/////6ABAAFw+v//52sLAM31//dxAAAUx///7F0DAAAVS2RVDQAAUfb/8GoFAAAAAAAAAAAACq7/+n8HAAAAAAAAAAAAAEHu/rYVAAAAAAAAAAAAAA2p/uU4AAAAAAAAAAAAAAA67f6ZBQAAAAAAAAAAAAAEkf7uPAAAAAAAAAAAAAAAIdv/vQ4AAAAAAAAAAAAAAGj7/ncAAAAAAAAAAAAAAA25//5gAAAAAAAAAAAAAABH8f//fAAAAAAAAAAAAAACl////7cMAAAAAAAAAAAAA57////yWwEAAAAAAAAAAABO8v//9I0GAAAAAAAAAAAACoHb4GkQAAAAAAAAAA==", // 7
+                "ACBvt9jZ2dv4/Lk/BAAAADbD+//////////+4HYQAAC9/v/////////////4hQoA+////+q5uNn4//////RkAv7///hfCgkcaN//////0izh///2RQAAAAJE0vr///7Ndff//osBAAAAAiS0///2kBa6///KGAAAAAA2zZZxWg4AROn/+nwGAAAivoQKAAAAAAR08v/tUAIkp6IQAAAAAAAACXHv/9Z0yb4iAAAAAAAAAAAHaOz//OM6AAAAAAAAAAAAAAaL///hNgAAAAAAAAAAAAAZuP/k5cs2AQAAAAAAAAAGkfzxVj7M0jsAAAAAAAACXu38lAoAMMvNJgAAAAAAROD/xh4AAABo+3YAAAAAIsr/+F4AAAAIkvtyAAAABIr+/+wuAAAOfPHFHwAAAB7W///1ZSRSq/PINQAAAAAZwf3///Hf9OWaKAAAAAAAAC6Lw+nv0og8CwAAAAAAAA==", // 8
+                "AAAAAA1Ztuf+++C+VBkAAAAAASuk8v////////S4KQAAAT3S/f//9uv3/////bobACvP/v/8wVQwTsT+///5dgea/v/9qBsBAAA14f///88q3///yCEAAAAACbj////1XfX/5kgBAAAAAAe0/////87//48EAAAAAAAPv////+f5//VFAAAAAAAPd/L///+38P/7aQQAARRKfm3r///6cHPw/+eWdI6thSFS9///5zQJXrfY28KEMQUDlv///qgMAAELGRsQAQAAKN3//9gvAAAAAAAAAAAABoz8//huAgAAAAAAAAAAAC3j//2pEQAAAAAAAAAAAAiX/f/dLgAAAAAAAAAAAAFX7//dWQMAAAAAAAAAAAAz1Pu5OQMAAAAAAAAAAAAux/mkGgAAAAAAAAAAAAEwx+yCFAAAAAAAAAAAAAEtvcdQBwAAAAAAAAAAAAAlm3AcAQAAAAAAAAAAAA==", // 9
+            };
+            float[][] res = new float[10][];
+            for (int d = 0; d < 10; d++) {
+                byte[] raw = Convert.FromBase64String(b64[d]);
+                float[] f = new float[raw.Length];
+                float sum = 0f;
+                for (int i = 0; i < raw.Length; i++) { f[i] = raw[i] / 255f; sum += f[i]; }
+                float mean = sum / f.Length;
+                float norm = 0f;
+                for (int i = 0; i < f.Length; i++) { f[i] -= mean; norm += f[i] * f[i]; }
+                float inv = norm > 1e-5f ? (float)(1.0 / Math.Sqrt(norm)) : 0f;
+                for (int i = 0; i < f.Length; i++) f[i] *= inv;
+                res[d] = f;
+            }
+            return res;
+        }
+    }
+}

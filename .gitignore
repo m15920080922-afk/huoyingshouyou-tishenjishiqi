@@ -1,0 +1,12 @@
+dist/
+samples/
+*.exe
+*.pdb
+*.log
+*.ini
+.vs/
+bin/
+obj/
+*.user
+Thumbs.db
+.DS_Store
