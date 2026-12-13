@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace HuoyingTimer {
+namespace HuoyingJishiqi {
     internal static class DxConst {
         public const uint DXGI_FORMAT_B8G8R8A8_UNORM = 87;
         public const uint DXGI_USAGE_RENDER_TARGET_OUTPUT = 0x20;

@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace HuoyingTimer {
+namespace HuoyingJishiqi {
     [StructLayout(LayoutKind.Sequential)]
     internal struct BlurCB {
         public float DirX, DirY, Pad0, Pad1;

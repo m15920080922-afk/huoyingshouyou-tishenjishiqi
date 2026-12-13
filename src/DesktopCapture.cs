@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace HuoyingTimer {
+namespace HuoyingJishiqi {
     internal sealed class DesktopCapture : IDisposable {
         public IntPtr Adapter;
         public IntPtr Output1;

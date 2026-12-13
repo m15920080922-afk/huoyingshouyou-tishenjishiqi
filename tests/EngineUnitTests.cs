@@ -1,11 +1,11 @@
 using System;
 
-namespace HuoyingTimer {
+namespace HuoyingJishiqi {
     internal static class EngineUnitTests {
         private static int _fails = 0;
 
         private static int Main() {
-            Console.WriteLine("=== HuoyingTimer Standalone Unit Tests ===");
+            Console.WriteLine("=== huoyingjishiqi Standalone Unit Tests ===");
             TestDigitTemplatesSanity();
             TestStateMachine();
             Console.WriteLine("TOTAL_FAILS=" + _fails);

@@ -1,6 +1,6 @@
 using System;
 
-namespace HuoyingTimer {
+namespace HuoyingJishiqi {
     internal struct ClockReading {
         public bool Valid;
         public double Seconds;     // 0.00 .. 60.00

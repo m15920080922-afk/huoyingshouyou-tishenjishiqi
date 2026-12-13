@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Text;
 
-namespace HuoyingTimer {
+namespace HuoyingJishiqi {
     internal struct EmulatorState {
         public bool Found;
         public bool Visible;

@@ -1,4 +1,4 @@
-namespace HuoyingTimer {
+namespace HuoyingJishiqi {
     internal static class Shaders {
         public const string FullscreenVS = @"
 struct VSOut {

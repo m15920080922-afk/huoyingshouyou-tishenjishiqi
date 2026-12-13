@@ -5,7 +5,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace HuoyingTimer {
+namespace HuoyingJishiqi {
     internal static class Program {
         private const int HotkeySwapSide = 3101;   // F8
         private const int HotkeyEditMode = 3102;   // F9
@@ -66,17 +66,17 @@ namespace HuoyingTimer {
             Mutex singleMutex = null;
             if (string.IsNullOrEmpty(snapOut)) {
                 bool createdNew;
-                singleMutex = new Mutex(true, "Local\\HuoyingLiquidTimer_SingleInstance", out createdNew);
+                singleMutex = new Mutex(true, "Local\\huoyingjishiqi_SingleInstance", out createdNew);
                 if (!createdNew) {
                     try {
-                        EventWaitHandle ev = EventWaitHandle.OpenExisting("Local\\HuoyingLiquidTimer_WakeEvent");
+                        EventWaitHandle ev = EventWaitHandle.OpenExisting("Local\\huoyingjishiqi_WakeEvent");
                         ev.Set();
                         ev.Close();
                     } catch { }
                     singleMutex.Close();
                     return;
                 }
-                _wakeEvent = new EventWaitHandle(false, EventResetMode.AutoReset, "Local\\HuoyingLiquidTimer_WakeEvent");
+                _wakeEvent = new EventWaitHandle(false, EventResetMode.AutoReset, "Local\\huoyingjishiqi_WakeEvent");
             }
 
             _settings = SettingsStore.Load();
@@ -121,7 +121,7 @@ namespace HuoyingTimer {
             } catch (Exception ex) {
                 try { File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "error.log"), ex.ToString()); } catch { }
                 if (string.IsNullOrEmpty(snapOut))
-                    System.Windows.Forms.MessageBox.Show(ex.ToString(), "HuoyingTimer Error");
+                    System.Windows.Forms.MessageBox.Show(ex.ToString(), "huoyingjishiqi Error");
                 Environment.ExitCode = 1;
             } finally {
                 if (_tray != null) { _tray.Dispose(); _tray = null; }

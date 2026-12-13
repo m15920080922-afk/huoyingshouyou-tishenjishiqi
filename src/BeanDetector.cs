@@ -1,6 +1,6 @@
 using System;
 
-namespace HuoyingTimer {
+namespace HuoyingJishiqi {
     internal struct SideBeanReading {
         public bool Valid;          // Monotonic & clean (not occluded by VFX)
         public int Count;           // 0..6

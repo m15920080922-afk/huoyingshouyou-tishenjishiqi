@@ -18,7 +18,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build HuoyingTimer.exe (zero-dependency csc)
+      - name: Build huoyingjishiqi.exe (zero-dependency csc)
         shell: cmd
         run: build.cmd dist
 
@@ -40,12 +40,12 @@ jobs:
         shell: pwsh
         run: |
           $ver = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { 'dev' }
-          $zip = "dist\HuoyingTimer-$ver-Windows-x64.zip"
-          Compress-Archive -Path dist\HuoyingTimer.exe, README.md, LICENSE, SECURITY.md -DestinationPath $zip -Force
-          $h1 = (Get-FileHash dist\HuoyingTimer.exe -Algorithm SHA256).Hash.ToLower()
+          $zip = "dist\huoyingjishiqi-$ver-Windows-x64.zip"
+          Compress-Archive -Path dist\huoyingjishiqi.exe, README.md, LICENSE, SECURITY.md -DestinationPath $zip -Force
+          $h1 = (Get-FileHash dist\huoyingjishiqi.exe -Algorithm SHA256).Hash.ToLower()
           $h2 = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
           @(
-            "$h1  HuoyingTimer.exe"
+            "$h1  huoyingjishiqi.exe"
             "$h2  $(Split-Path -Leaf $zip)"
           ) | Set-Content -Path dist\SHA256SUMS.txt -Encoding ASCII
           Get-Content dist\SHA256SUMS.txt
@@ -53,10 +53,10 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: HuoyingTimer-Windows-x64
+          name: huoyingjishiqi-Windows-x64
           path: |
-            dist/HuoyingTimer.exe
-            dist/HuoyingTimer-*.zip
+            dist/huoyingjishiqi.exe
+            dist/huoyingjishiqi-*.zip
             dist/SHA256SUMS.txt
 
       - name: Create GitHub Release on version tag
@@ -65,6 +65,6 @@ jobs:
         with:
           generate_release_notes: true
           files: |
-            dist/HuoyingTimer-*.zip
-            dist/HuoyingTimer.exe
+            dist/huoyingjishiqi-*.zip
+            dist/huoyingjishiqi.exe
             dist/SHA256SUMS.txt

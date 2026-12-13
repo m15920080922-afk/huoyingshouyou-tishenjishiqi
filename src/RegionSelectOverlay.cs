@@ -4,7 +4,7 @@ using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.Windows.Forms;
 
-namespace HuoyingTimer {
+namespace HuoyingJishiqi {
     // Full virtual-screen drag-to-select overlay for ANY emulator, ultrawide black bars, or secondary monitor.
     internal sealed class RegionSelectOverlay : Form {
         private bool _dragging;

@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 
-namespace HuoyingTimer {
+namespace HuoyingJishiqi {
     internal sealed class RenderTarget : IDisposable {
         public IntPtr Tex, Srv, Rtv;
         public int W, H;

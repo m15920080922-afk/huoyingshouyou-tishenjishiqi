@@ -4,7 +4,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Globalization;
 
-namespace HuoyingTimer {
+namespace HuoyingJishiqi {
     internal enum IslandMode { Idle, Ready, NoBeans, Cooldown, Frozen }
 
     internal struct IslandVisualModel {

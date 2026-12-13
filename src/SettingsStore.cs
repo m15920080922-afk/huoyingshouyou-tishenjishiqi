@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 
-namespace HuoyingTimer {
+namespace HuoyingJishiqi {
     internal sealed class UserSettings {
         public int PresetId = 1;
         public float ScaleFactor = 1.0f;
@@ -23,6 +23,13 @@ namespace HuoyingTimer {
         public static string GetPath() {
             string dir = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "huoyingjishiqi");
+            return Path.Combine(dir, "settings.ini");
+        }
+
+        private static string GetLegacyPath() {
+            string dir = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "HuoyingLiquidTimer");
             return Path.Combine(dir, "settings.ini");
         }
@@ -31,7 +38,11 @@ namespace HuoyingTimer {
             UserSettings s = new UserSettings();
             try {
                 string path = GetPath();
-                if (!File.Exists(path)) return s;
+                if (!File.Exists(path)) {
+                    string legacy = GetLegacyPath();
+                    if (!File.Exists(legacy)) return s;
+                    path = legacy;
+                }
                 int fileVersion = 1;
                 foreach (string raw in File.ReadAllLines(path)) {
                     string line = raw.Trim();

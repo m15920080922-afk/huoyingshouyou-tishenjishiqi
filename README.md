@@ -69,8 +69,8 @@ flowchart LR
 
 ## 下载与使用
 
-1. 前往 [Releases](https://github.com/m15920080922-afk/huoyingshouyou-tishenjishiqi/releases/latest) 下载 `HuoyingTimer-v1.0.0-Windows-x64.zip` 并解压到**无空格路径**（例如 `D:\Apps\HuoyingTimer\`）。
-2. 双击运行 `HuoyingTimer.exe`（右下角系统托盘会出现绿钻图标，屏幕顶部正中央弹出液态玻璃灵动岛）。
+1. 前往 [Releases](https://github.com/m15920080922-afk/huoyingshouyou-tishenjishiqi/releases/latest) 下载 `huoyingjishiqi-v1.0.1-Windows-x64.zip` 并解压到**无空格路径**（例如 `D:\Apps\huoyingjishiqi\`）。
+2. 双击运行 `huoyingjishiqi.exe`（右下角系统托盘会出现绿钻图标，屏幕顶部正中央弹出液态玻璃灵动岛）。
 3. **MuMu 12 / Nx（16:9 画面）**：开箱即用，无需手动点豆校准。
 4. **雷电 / 蓝叠 / 带鱼屏黑边 / 副屏**：右键灵动岛（或托盘图标）→ 点击 **「框选游戏画面」**，左键拉框包住纯游戏画面即可。
 
@@ -104,7 +104,7 @@ Windows 10 / 11 自带 64 位 `.NET Framework 4.x` C# 编译器，**零外部依
 build.cmd
 ```
 
-默认编译输出至 `dist\HuoyingTimer.exe`（也可传入自定义无空格输出目录，如 `build.cmd D:\Apps\HuoyingTimer`）。
+默认编译输出至 `dist\huoyingjishiqi.exe`（也可传入自定义无空格输出目录，如 `build.cmd D:\Apps\huoyingjishiqi`）。
 
 ---
 

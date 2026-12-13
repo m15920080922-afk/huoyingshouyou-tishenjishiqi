@@ -13,7 +13,7 @@ if not exist "%OUTDIR%" mkdir "%OUTDIR%"
 "%CSC%" /nologo /platform:x64 /target:winexe /optimize+ /codepage:65001 /utf8output ^
   /win32manifest:"%~dp0app.manifest" ^
   /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll ^
-  /out:"%OUTDIR%\HuoyingTimer.exe" ^
+  /out:"%OUTDIR%\huoyingjishiqi.exe" ^
   "%~dp0src\Native.cs" ^
   "%~dp0src\D3D11Types.cs" ^
   "%~dp0src\D3D11Api.cs" ^
@@ -34,5 +34,5 @@ if not exist "%OUTDIR%" mkdir "%OUTDIR%"
   "%~dp0src\Program.cs"
 
 if errorlevel 1 exit /b 1
-echo Build succeeded: %OUTDIR%\HuoyingTimer.exe
+echo Build succeeded: %OUTDIR%\huoyingjishiqi.exe
 exit /b 0

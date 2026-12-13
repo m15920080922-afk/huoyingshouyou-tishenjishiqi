@@ -1,6 +1,6 @@
 using System;
 
-namespace HuoyingTimer {
+namespace HuoyingJishiqi {
     internal sealed class SideCooldownTracker {
         public const double CooldownDuration = 15.0;
         public const double ConfirmCompensationSec = 0.12; // ~4 frames @ 30fps

@@ -2,7 +2,7 @@ using System;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace HuoyingTimer {
+namespace HuoyingJishiqi {
     internal static class Guids {
         public static Guid IDXGIDevice = new Guid("54EC77FA-1377-44E6-8C32-88FD5F44C84C");
         public static Guid IDXGIFactory2 = new Guid("50C83A1C-E072-4C48-87B0-3630FA36A6D0");

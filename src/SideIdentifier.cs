@@ -1,6 +1,6 @@
 using System;
 
-namespace HuoyingTimer {
+namespace HuoyingJishiqi {
     // Automatic 1P/2P side identification (zero injection):
     // 1. Learned player nickname pixel-patch sliding NCC match (works from second 0 of every future match!)
     // 2. Round-start arena ground-ring color (cyan-blue ring = self, orange-red ring = opponent!)

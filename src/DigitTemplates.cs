@@ -1,6 +1,6 @@
 using System;
 
-namespace HuoyingTimer {
+namespace HuoyingJishiqi {
     internal static class DigitTemplates {
         public const int W = 16;
         public const int H = 22;

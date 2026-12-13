@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace HuoyingTimer {
+namespace HuoyingJishiqi {
     internal static class D3D11Api {
         [DllImport("dxgi.dll")]
         public static extern int CreateDXGIFactory1(ref Guid riid, out IntPtr factory);
